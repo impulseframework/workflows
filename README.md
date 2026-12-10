@@ -15,6 +15,7 @@ Inputs:
 | Input | Default | Meaning |
 | --- | --- | --- |
 | `build-tags` | required | A JSON array of build tags; the test and lint jobs run once per entry, `""` being the untagged leg (`'["", "dev"]'`). |
+| `go-test-timeout` | `20m` | The time `go test` allows the tests of each package (`go test -timeout`), a Go duration such as `30m` or `1h`. Go's own default is ten minutes. |
 | `golangci-lint-version` | `v1.56` | The golangci-lint release. |
 | `golangci-lint-timeout` | `5m` | golangci-lint's timeout per module. |
 | `golangci-lint-only-new-issues` | `false` | Report only the issues the pull request introduces. |

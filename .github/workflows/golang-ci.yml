@@ -84,6 +84,11 @@ on:
       build-tags:
         required: true
         type: string # containing Json-formatted array of strings, e.g. '["", "tag1", "tag2", "tag1,tag3"]'
+      go-test-timeout:
+        required: false
+        type: string
+        default: '20m'
+        description: 'The time go test allows the tests of each package (go test -timeout), a Go duration such as 30m or 1h. Go''s own default is 10m.'
       golangci-lint-version:
         required: false
         type: string
@@ -472,6 +477,10 @@ jobs:
           MODULES: ${{ needs.detect-modules.outputs.changed }}
           TAGS: ${{ matrix.build-tag != '' && format('-tags {0}', matrix.build-tag) || '' }}
           GOTOOLCHAIN: auto
+          # The time go test allows the tests of each package: the go-test-timeout input as
+          # the caller wrote it. This repository's fixture (tests/fixture) reads the variable
+          # to check that go test was given the same limit.
+          GO_TEST_TIMEOUT: ${{ inputs.go-test-timeout }}
           # testcontainers' reaper (Ryuk) is not needed on a runner discarded after the job, and a
           # suite that starts several containers at once has raced its start here, failing a module
           # that passes on a rerun.
@@ -499,7 +508,7 @@ jobs:
             else
               # TAGS and cover are flag lists, empty or several words, split on purpose.
               # shellcheck disable=SC2086
-              (cd "$dir" && go test $TAGS -v -race $cover ./... && go build $TAGS ./...) || failed="$failed $dir"
+              (cd "$dir" && go test $TAGS -v -race -timeout "$GO_TEST_TIMEOUT" $cover ./... && go build $TAGS ./...) || failed="$failed $dir"
             fi
             echo "::endgroup::"
           done
