@@ -608,7 +608,7 @@ jobs:
 
       - name: Upload govulncheck SARIF files for GitHub Advanced Security Dashboard
         if: ${{ inputs.upload-sarif && hashFiles('.golang-ci/govulncheck/*.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: .golang-ci/govulncheck
           category: govulncheck
@@ -701,7 +701,7 @@ jobs:
 
       - name: Upload SARIF files for GitHub Advanced Security Dashboard
         if: ${{ inputs.upload-sarif && hashFiles('.golang-ci/semgrep/*.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: .golang-ci/semgrep
           category: semgrep
@@ -817,7 +817,7 @@ jobs:
 
       - name: Upload golangci-lint SARIF files for GitHub Advanced Security Dashboard
         if: ${{ env.RUN == 'true' && inputs.upload-sarif && hashFiles('.golang-ci/golangci-lint/*.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: .golang-ci/golangci-lint
           category: golangci-lint
