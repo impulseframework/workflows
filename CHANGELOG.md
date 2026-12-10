@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.2](https://github.com/impulseframework/workflows/compare/v0.1.1...v0.1.2) (2026-12-10)
+
+
+### Features
+
+* the Go workflow allows the tests of each package 20 minutes where go test's default allowed 10, and a caller sets the limit (go-test-timeout) ([#10](https://github.com/impulseframework/workflows/issues/10)) ([1c79123](https://github.com/impulseframework/workflows/commit/1c7912344816b4978b18b010f5cba3ccbe004be7))
+
+
+### Code Upgrade
+
+* **deps:** bump the github-actions group with 2 updates ([#7](https://github.com/impulseframework/workflows/issues/7)) ([301fed9](https://github.com/impulseframework/workflows/commit/301fed995bafe9d688713f81866f10eea52ddc05))
+* **deps:** bump the github-actions group with 4 updates ([#8](https://github.com/impulseframework/workflows/issues/8)) ([1a78465](https://github.com/impulseframework/workflows/commit/1a7846599317eaf8b12249f92e4bcb7654ccff58))
+
 ## [0.1.1](https://github.com/impulseframework/workflows/compare/v0.1.0...v0.1.1) (2026-11-15)
 
 
